@@ -23,6 +23,14 @@ Prepared for Juan's review. These are discussion prompts, not a claim that he ha
 11. Why does `SIMULATED_LIMITED_APPROVAL` not authorize live hiring? Identify `SYN-EXTRACT-001`, the fictional trusted inputs, the scope/version invalidation, absent human authorization and the continuing HB-003/HB-011 holds.
 12. What changed in US model-risk guidance? Explain the [SR 26-2 scope note](US-FINANCIAL-SERVICES.md), the generative/agentic exclusion, and why broader banking governance still needs a separate applicability assessment.
 
+## CandidateRank challenge · December 13, 2026
+
+**AI-assisted recommendation for discussion.** Keep live ranking on hold. The fictional 60% and 36% selection rates differ by 24 percentage points. Investigate the disparity and evaluate whether qualified people are being missed. The limited extraction test cannot validate ranking quality.
+
+Ask HR for an independently reviewed, job-relevant comparison with manual review and extraction alone. Inspect subgroup results, overlooked candidates, reviewer overrides, vendor documentation and the privacy and security evidence required by [DEC-003](project-02-risk-assessment/governance-review-memo.md). A favorable retest would support reconsideration by the accountable committee. The live decision remains open to challenge.
+
+**For Juan's walkthrough** — Which evidence would change your recommendation? What would you do if the vendor could not produce it in the 30-day synthetic evaluation? This discussion prompt records no personal decision.
+
 ## Review record
 
 | Item | Status |

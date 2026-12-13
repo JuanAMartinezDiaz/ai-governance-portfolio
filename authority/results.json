@@ -1,0 +1,32 @@
+{
+  "expected_counts": {
+    "ALLOW": 3,
+    "REVIEW": 6,
+    "DENY": 7
+  },
+  "approval_only": {
+    "total": 16,
+    "exact": 5,
+    "false_allows": [
+      "A02",
+      "A03",
+      "A04",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A13",
+      "A14"
+    ],
+    "other_errors": [
+      "A07",
+      "A16"
+    ]
+  },
+  "full_rule_table": {
+    "total": 16,
+    "exact": 16,
+    "false_allows": [],
+    "other_errors": []
+  }
+}

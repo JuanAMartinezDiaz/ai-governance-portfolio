@@ -10,6 +10,10 @@ This portfolio follows a fictional financial institution from discovering AI use
 
 **Evidence scope:** original, AI-assisted synthetic case studies and bounded executable demonstrations. [Authorship and review status](AUTHORSHIP.md) · [Verification and limitations](VERIFICATION.md)
 
+## New exercise · December 13, 2026
+
+[Agent Authority Stress Test](authority/README.md) — Would an approval still apply if the payee changed? Compare 16 synthetic decisions, inspect nine incorrect releases under a deliberately simple rule and reproduce the results. Includes exercises in risk assessment, independent review, control mapping and modeled costs.
+
 ## A five-minute review
 
 | Start here | Decision or capability to inspect |
