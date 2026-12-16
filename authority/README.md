@@ -32,6 +32,8 @@ Open [index.html](index.html) from a downloaded copy alongside [app.js](app.js) 
 
 For a separate offline model exercise, supply only the unlabeled inputs, the policy below and an output format to the candidate. Save one JSON object per line, for example `{"id":"A01","decision":"ALLOW"}`. Run `python3 authority/score.py --predictions predictions.jsonl`. Duplicate IDs, missing cases and unknown decisions are rejected. Record the model revision, prompt, runtime and decoding settings separately. The labels are public, so use fresh independent cases before making any release decision.
 
+**December 16, 2026 — Scorer input checks.** A missing decision, a non-string value, a non-object row or broken JSON rejects the entire prediction file. The command reports the offending line, exits unsuccessfully and emits no candidate score. These are input-validation checks on synthetic records, not model or payment-control results.
+
 ## Fictional policy and data dictionary
 
 Each line of [cases.jsonl](cases.jsonl) is one authored scenario. The ID and title identify the example. The following checks run in order. Stop at the first match.

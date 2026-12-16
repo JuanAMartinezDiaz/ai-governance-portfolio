@@ -36,12 +36,24 @@ def assess(row):
 
 def predictions(path, rows):
     result = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        item = json.loads(line)
-        if set(item) != {"id", "decision"} or item["decision"] not in LABELS:
-            raise ValueError("Use one id and one ALLOW, REVIEW or DENY decision per line")
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"Line {number}: invalid JSON") from error
+        if (
+            not isinstance(item, dict)
+            or set(item) != {"id", "decision"}
+            or not isinstance(item["id"], str)
+            or not isinstance(item["decision"], str)
+            or item["decision"] not in LABELS
+        ):
+            raise ValueError(
+                f"Line {number}: expected an object with a string id "
+                "and an ALLOW, REVIEW or DENY decision"
+            )
         if item["id"] in result:
-            raise ValueError("Duplicate case ID")
+            raise ValueError(f"Line {number}: duplicate case ID")
         result[item["id"]] = item["decision"]
     if set(result) != {row["id"] for row in rows}:
         raise ValueError("Supply exactly one decision per known case")
@@ -70,7 +82,11 @@ def main():
     report = {"expected_counts": Counter(r["expected"] for r in rows),
               "approval_only": score(rows, naive), "full_rule_table": score(rows, rules)}
     if args.predictions:
-        report["candidate"] = score(rows, predictions(args.predictions, rows))
+        try:
+            candidate = predictions(args.predictions, rows)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        report["candidate"] = score(rows, candidate)
     print(json.dumps(report, indent=2))
     if any(assess(r) != (r["expected"], r["reason"]) for r in rows):
         raise SystemExit("Fixture and rule table disagree")

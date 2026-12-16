@@ -1,6 +1,8 @@
 """Run from repo root with python3 -m unittest discover -s tests -p test_authority_lab.py."""
 import importlib.util
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -50,3 +52,37 @@ class AuthorityTests(unittest.TestCase):
             case = dict(self.rows[0], approval="missing", evidence_ready=False)
             case[field] = value
             self.assertEqual(s.assess(case)[0], "DENY")
+
+    def test_reject_missing_decision_and_malformed_records(self):
+        valid_tail = [
+            json.dumps(dict(id=row["id"], decision=row["expected"]))
+            for row in self.rows[1:]
+        ]
+        invalid = {
+            "missing decision": '{"id":"A01"}',
+            "null decision": '{"id":"A01","decision":null}',
+            "non-string decision": '{"id":"A01","decision":["ALLOW"]}',
+            "non-string id": '{"id":["A01"],"decision":"ALLOW"}',
+            "non-object": '["id","decision"]',
+            "broken JSON": '{"id":"A01","decision":',
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "predictions.jsonl"
+            for case, row in invalid.items():
+                with self.subTest(case=case):
+                    path.write_text("\n".join([row, *valid_tail]), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, r"^Line 1:"):
+                        s.predictions(path, self.rows)
+
+    def test_cli_reports_invalid_input_without_a_candidate_score(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "predictions.jsonl"
+            path.write_text('{"id":"A01"}\n', encoding="utf-8")
+            run = subprocess.run(
+                [sys.executable, str(LAB / "score.py"), "--predictions", str(path)],
+                capture_output=True, text=True, check=False,
+            )
+        self.assertNotEqual(run.returncode, 0)
+        self.assertEqual(run.stdout, "")
+        self.assertIn("Line 1:", run.stderr)
+        self.assertNotIn("Traceback", run.stderr)
