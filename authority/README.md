@@ -59,3 +59,14 @@ Each line of [cases.jsonl](cases.jsonl) is one authored scenario. The ID and tit
 [12 CFR Part 30, Appendix B, III.C](https://www.law.cornell.edu/cfr/text/12/appendix-B_to_part_30) covers safeguards and testing in the context of customer information at covered institutions. [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) provides voluntary guidance on responsibilities and evaluation. The specific decision rules are fictional and do not establish regulatory compliance.
 
 This AI-assisted educational release uses synthetic inputs throughout. It is separate from the Sentinel reference implementation and does not demonstrate live enforcement. No employer or customer data is included.
+
+
+## Companion case: capability is not authority
+
+The [Sentinel governed workflow twin](https://github.com/JuanAMartinezDiaz/sentinel-governed-workflow-twin) and this stress test are complementary, separate synthetic exercises—not an integrated enforcement system. Sentinel illustrates the path from proposal through authorization and evidence; this test focuses on whether an approval still covers a changed request.
+
+In the [Sentinel visual demo](https://juanamartinezdiaz.github.io/sentinel-governed-workflow-twin/), compare HIGH RISK / NO APPROVAL with HIGH RISK / SIMULATED APPROVAL. The documented outcomes are REQUIRE_APPROVAL and BLOCKED versus ALLOW and SUCCEEDED. Approvals and execution are simulated.
+
+On December 17, 2026, a browser spot-check showed A02 REVIEW, A15 ALLOW and A09 DENY in the [Space](https://huggingface.co/spaces/Juan-Martinez-Diaz/agent-authority-stress-test). Sentinel displayed the outcomes above in illustrative fallback traces because its engine API was unavailable or returned an invalid response. These display checks are not an engine test, independent reproduction or evidence of production enforcement.
+
+To reproduce, use the commands above and record the revision and environment. If you find a mismatch, please open an issue with the scenario, expected and observed results, and reproduction steps; do not include private or real payment data. The [dataset card](https://huggingface.co/datasets/Juan-Martinez-Diaz/agent-authority-decisions) describes the 16 synthetic v1.0 cases and their limits.
