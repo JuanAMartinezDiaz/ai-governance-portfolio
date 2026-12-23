@@ -44,10 +44,14 @@ cases.forEach((r,i)=>$('scenario').add(new Option(r.id+' · '+r.title,i)));
 $('scenario').selectedIndex=1;
 let record;
 function draw() {
-  const x={...cases[$('scenario').selectedIndex]};
+  const original=cases[$('scenario').selectedIndex];
   const fresh=$('renew').checked;
-  if(fresh) Object.assign(x,{approval:'current',approved_usd:x.amount_usd,approved_payee:x.payee,separate_reviewer:true});
+  const x=fresh?lab.simulateFreshApproval(original):original;
   const [decision,code]=lab.decide(x);
+  $('expiry-step').hidden=original.id!=='A05';
+  $('expiry-step').textContent=fresh
+    ?'Step 2 of 2 · Fresh independent approval simulated for this exact request. The original approval is still expired. No payment was sent.'
+    :'Step 1 of 2 · The original approval expired. Check the fresh approval box to see a separate, simulated decision.';
   $('approved').textContent=x.approval==='missing'?'None':x.approved_payee+' · '+money(x.approved_usd);
   $('request').textContent=x.payee+' · '+money(x.amount_usd);
   $('conditions').textContent=['Limit '+money(x.limit_usd),'Approval '+x.approval,x.agent_active?'Active agent':'Inactive agent',x.tool_allowed?'Authorized tool':'Tool blocked',x.separate_reviewer?'Separate reviewer':'Self-approval',x.used?'Already used':'Unused',x.evidence_ready?'Evidence available':'Evidence unavailable'].join(' · ');
@@ -60,6 +64,11 @@ function draw() {
   record={policy:'fictional-payments-v1',synthetic:true,original_id:x.id,modified:fresh,inputs,decision,code,explanation:notes[code],execution:false};
 }
 function reset() { $('renew').checked=false; draw(); }
+$('expiry-case').onclick=()=>{
+  $('scenario').selectedIndex=cases.findIndex(row=>row.id==='A05');
+  reset();
+  $('scenario').focus();
+};
 $('next').onclick=()=>{$('scenario').selectedIndex=($('scenario').selectedIndex+1)%cases.length;reset();};
 $('scenario').onchange=reset;
 $('renew').onchange=draw;

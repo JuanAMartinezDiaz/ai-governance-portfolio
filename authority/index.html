@@ -35,6 +35,8 @@ summary{cursor:pointer;font-weight:650}table{width:100%;border-collapse:collapse
 <section id="authority" class="grid">
 <article><p class="cap">01 &nbsp; / &nbsp; Simulated decision</p><h2>What did the reviewer approve?</h2>
 <label for="scenario">Choose a case</label><select id="scenario"></select>
+<button id="expiry-case" type="button">Try the expired approval case</button>
+<p id="expiry-step" class="muted" aria-live="polite" hidden></p>
 <div class="pair rule"><div><dt>Approved</dt><dd id="approved"></dd></div><div><dt>Requested</dt><dd id="request"></dd></div></div>
 <p id="conditions" class="muted"></p>
 <label><input type="checkbox" id="renew">Simulate fresh independent approval for this request</label>
