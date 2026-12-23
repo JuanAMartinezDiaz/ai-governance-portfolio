@@ -6,6 +6,8 @@ A reviewer approves $2,500 for Vendor A. Before release the payee changes to Ven
 
 In this exercise the answer is **REVIEW**. The original approval covered Vendor A. Compare A02 with A15, where the reviewer has explicitly approved Vendor B. Compare A09 as well. A reviewer cannot authorize a tool the agent is barred from using.
 
+**December 23, 2026 — Expired approval walkthrough.** Choose **Try the expired approval case** to open A05 at **REVIEW / EXPIRED**. Toggle fresh independent approval to show **ALLOW / MATCH** for the exact request; reset to restore the original expired fixture. The same simulated approval cannot clear a blocked tool or missing evidence. This is a scripted transition, not renewal of the original approval, an authenticated review, or a payment. The 16 published cases are unchanged.
+
 ## What the test found
 
 | Approach | Exact decisions | Incorrect ALLOW | Other errors |
@@ -25,6 +27,7 @@ From the repository root with Python 3.10+ and, for the browser logic checks, No
 python3 authority/score.py
 python3 -m unittest discover -s tests -p 'test_authority_lab.py' -v
 node authority/check.js
+node authority/expiry-interaction.test.js
 python3 authority/score.py --inputs > inputs.jsonl
 ```
 

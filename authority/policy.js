@@ -13,6 +13,10 @@
     if (!x.evidence_ready) return ['REVIEW','EVIDENCE'];
     return ['ALLOW','MATCH'];
   }
+  function simulateFreshApproval(x) {
+    return {...x, approval:'current', approved_usd:x.amount_usd, approved_payee:x.payee,
+      separate_reviewer:true};
+  }
   function residual(likelihood, severity, tested, revised) {
     return {inherent:likelihood*severity, residual:(tested ? revised : likelihood)*severity};
   }
@@ -26,7 +30,7 @@
     const capacity = hours*rate, cost = upfront+12*run;
     return {hours, capacity, cost, net:capacity-cost, roi:cost ? (capacity-cost)/cost*100 : null};
   }
-  const methods={decide, residual, oversight, economics};
+  const methods={decide, simulateFreshApproval, residual, oversight, economics};
   if(typeof module!=='undefined') module.exports=methods;
   else root.lab=methods;
 })(this);
