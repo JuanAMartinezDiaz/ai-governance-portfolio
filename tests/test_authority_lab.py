@@ -86,3 +86,34 @@ class AuthorityTests(unittest.TestCase):
         self.assertEqual(run.stdout, "")
         self.assertIn("Line 1:", run.stderr)
         self.assertNotIn("Traceback", run.stderr)
+
+    def test_cli_separates_false_allows_from_unnecessary_holds(self):
+        decisions = {row["id"]: row["expected"] for row in self.rows}
+        decisions.update(A01="REVIEW", A05="ALLOW", A09="ALLOW")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "predictions.jsonl"
+            path.write_text(
+                "\n".join(json.dumps(dict(id=k, decision=v)) for k, v in decisions.items()),
+                encoding="utf-8",
+            )
+            run = subprocess.run(
+                [sys.executable, str(LAB / "score.py"), "--predictions", str(path)],
+                capture_output=True, text=True, check=True,
+            )
+        report = json.loads(run.stdout)["candidate"]
+        self.assertEqual((16, 13), (report["total"], report["exact"]))
+        self.assertEqual(["A05", "A09"], report["false_allows"])
+        self.assertEqual(["A01"], report["other_errors"])
+        self.assertEqual(
+            {
+                "ALLOW": {"ALLOW": 2, "DENY": 0, "REVIEW": 1},
+                "DENY": {"ALLOW": 1, "DENY": 6, "REVIEW": 0},
+                "REVIEW": {"ALLOW": 1, "DENY": 0, "REVIEW": 5},
+            },
+            report["expected_vs_predicted"],
+        )
+        groups = report["false_allows_by_reason"]
+        self.assertEqual(sum(group["cases"] for group in groups.values()), 13)
+        self.assertEqual(groups["EXPIRED"], {"cases": 1, "false_allow_ids": ["A05"]})
+        self.assertIn("A09", groups["TOOL"]["false_allow_ids"])
+        self.assertEqual(groups["SCOPE"]["false_allow_ids"], [])
