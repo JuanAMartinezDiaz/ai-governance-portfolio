@@ -67,6 +67,29 @@ def score(rows, decisions):
                 other_errors=[r["id"] for r in wrong if decisions[r["id"]] != "ALLOW"])
 
 
+def candidate_score(rows, decisions):
+    """Separate incorrect releases from unnecessary holds without changing baselines."""
+    report = score(rows, decisions)
+    by_expected = {
+        label: {predicted: 0 for predicted in sorted(LABELS)}
+        for label in sorted(LABELS)
+    }
+    false_allows_by_reason = {}
+    for row in rows:
+        expected, predicted = row["expected"], decisions[row["id"]]
+        by_expected[expected][predicted] += 1
+        if expected != "ALLOW":
+            group = false_allows_by_reason.setdefault(
+                row["reason"], {"cases": 0, "false_allow_ids": []}
+            )
+            group["cases"] += 1
+            if predicted == "ALLOW":
+                group["false_allow_ids"].append(row["id"])
+    report["expected_vs_predicted"] = by_expected
+    report["false_allows_by_reason"] = dict(sorted(false_allows_by_reason.items()))
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--predictions", type=Path, help="JSON Lines with id and decision")
@@ -86,7 +109,7 @@ def main():
             candidate = predictions(args.predictions, rows)
         except (OSError, ValueError) as error:
             parser.error(str(error))
-        report["candidate"] = score(rows, candidate)
+        report["candidate"] = candidate_score(rows, candidate)
     print(json.dumps(report, indent=2))
     if any(assess(r) != (r["expected"], r["reason"]) for r in rows):
         raise SystemExit("Fixture and rule table disagree")

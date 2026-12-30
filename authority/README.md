@@ -37,6 +37,8 @@ For a separate offline model exercise, supply only the unlabeled inputs, the pol
 
 **December 16, 2026 — Scorer input checks.** A missing decision, a non-string value, a non-object row or broken JSON rejects the entire prediction file. The command reports the offending line, exits unsuccessfully and emits no candidate score. These are input-validation checks on synthetic records, not model or payment-control results.
 
+**December 30, 2026 — Candidate error breakdown.** The offline candidate report now counts predictions by expected decision and lists incorrect ALLOWs by the fixture's policy reason, alongside the number of non-ALLOW cases for that reason. A missed expiry and an unnecessary review are therefore visible separately even at the same overall score. These are scripted cases, not risk estimates, model results, or release evidence. The baseline reports and the published fixtures are unchanged.
+
 ## Fictional policy and data dictionary
 
 Each line of [cases.jsonl](cases.jsonl) is one authored scenario. The ID and title identify the example. The following checks run in order. Stop at the first match.
